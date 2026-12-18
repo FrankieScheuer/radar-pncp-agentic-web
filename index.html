@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Radar PNCP Open Agentic Procurement: explore live Brazilian public tenders (PNCP / Lei 14.133/2021), score opportunity fit, build a shortlist, and generate a bid readiness dossier with a BYOK browser multi-agent network.">
+    <title>Radar PNCP · Open Agentic Public Procurement Intelligence</title>
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">Radar <span>PNCP</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#tenders">Open Tenders</a>
+        <a href="#shortlist">Bid Shortlist</a>
+        <a href="#compliance">Lei 14.133</a>
+        <a href="#assistant">AI Agent Network</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Open Agentic Web · Brazil Official PNCP Data (Lei 14.133/2021)</p>
+        <h1 id="hero-title">Turn public procurement notices into actionable bid intelligence.</h1>
+        <p class="hero-copy">
+          Explore real Brazilian government tenders, filter by state, keyword, and estimated BRL budget,
+          curate a bid shortlist, and collaborate with a 3-agent browser network using your own LLM API key (BYOK).
+        </p>
+        <div class="hero-actions">
+          <button id="sync-live-pncp" type="button" class="btn-primary">Sync Live PNCP API</button>
+          <span id="data-source-badge" class="badge">Loaded: Verified PNCP Snapshot (Dec 2026)</span>
+        </div>
+      </section>
+
+      <section class="filters-bar" aria-label="Tender filters">
+        <form id="filter-form" class="filter-grid">
+          <label>
+            Keyword
+            <input id="filter-keyword" name="keyword" type="text" placeholder="e.g. software, nuvem, saude, obra">
+          </label>
+          <label>
+            State (UF)
+            <select id="filter-uf" name="uf">
+              <option value="">All UFs</option>
+              <option value="SP">SP</option>
+              <option value="RJ">RJ</option>
+              <option value="MG">MG</option>
+              <option value="SC">SC</option>
+              <option value="PR">PR</option>
+              <option value="RS">RS</option>
+              <option value="DF">DF</option>
+              <option value="BA">BA</option>
+            </select>
+          </label>
+          <label>
+            Min Value (BRL)
+            <input id="filter-min-val" name="minValue" type="number" min="0" step="10000" value="0">
+          </label>
+          <div class="filter-buttons">
+            <button type="submit" class="btn-primary">Apply Filter</button>
+            <button id="reset-filters" type="button" class="btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="tenders" class="panel" aria-labelledby="tenders-heading">
+          <div class="panel-header">
+            <h2 id="tenders-heading">Open Public Tenders</h2>
+            <span id="tender-count" class="muted">0 tenders</span>
+          </div>
+          <div id="tender-list" class="tender-list"></div>
+          <noscript>Please enable JavaScript to explore tenders and run the Open Agentic Web assistant.</noscript>
+        </section>
+
+        <aside id="shortlist" class="panel shortlist-panel" aria-labelledby="shortlist-heading">
+          <div class="panel-header">
+            <h2 id="shortlist-heading">Bid Shortlist</h2>
+            <span id="shortlist-total" class="total-pill">R$ 0</span>
+          </div>
+          <p id="shortlist-empty" class="muted">No tenders shortlisted yet. Click "+ Shortlist" or ask the agent below.</p>
+          <ul id="shortlist-items" class="shortlist-items"></ul>
+
+          <form id="dossier-form" class="dossier-form">
+            <h3>Generate Bid Readiness Dossier</h3>
+            <label for="company-name">Bidder Company Name</label>
+            <input id="company-name" name="companyName" required maxlength="100" placeholder="e.g. Acme Tech Ltda">
+            <label for="company-cnpj">Bidder CNPJ (optional)</label>
+            <input id="company-cnpj" name="companyCnpj" maxlength="20" placeholder="00.000.000/0001-00">
+            <label for="contact-email">Team Notification Email (optional)</label>
+            <input id="contact-email" name="contactEmail" type="email" maxlength="120" placeholder="licitacoes@empresa.com.br">
+            <button id="generate-dossier-btn" type="submit" class="btn-primary" disabled>Lock &amp; Export Bid Dossier</button>
+          </form>
+
+          <section id="dossier-output" class="dossier-output" hidden tabindex="-1" aria-labelledby="dossier-out-title">
+            <h3 id="dossier-out-title">Bid Readiness Dossier Generated</h3>
+            <p id="dossier-summary"></p>
+            <pre id="dossier-json" class="dossier-pre"></pre>
+          </section>
+        </aside>
+      </div>
+
+      <section id="compliance" class="panel compliance-panel" aria-labelledby="compliance-heading">
+        <h2 id="compliance-heading">Lei 14.133/2021 Core Qualification Baseline</h2>
+        <div class="compliance-grid">
+          <div class="card-mini">
+            <strong>Habilitação Jurídica</strong>
+            <p>Contrato Social consolidado, documento dos sócios e inscrição no SICAF / portal comprador.</p>
+          </div>
+          <div class="card-mini">
+            <strong>Fiscal &amp; Trabalhista</strong>
+            <p>CND Federal/PGFN, CRF FGTS, CNDT trabalhista e certidões estaduais/municipais vigentes.</p>
+          </div>
+          <div class="card-mini">
+            <strong>Econômico-Financeira</strong>
+            <p>Balanço patrimonial dos 2 últimos exercícios, índices de liquidez e certidão negativa de falência.</p>
+          </div>
+          <div class="card-mini">
+            <strong>Qualificação Técnica</strong>
+            <p>Atestados de Capacidade Técnica compatíveis com o objeto e quantitativos mínimos do edital.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Open Agentic Procurement Assistant (3-Agent Network)</h2>
+        <p>
+          Ask in English or Portuguese to search tenders, analyze fit, review Lei 14.133/2021 documentation,
+          manage your shortlist, or generate an exportable bid readiness dossier.
+        </p>
+        <p class="assistant-note">
+          BYOK privacy: your messages and page state are sent directly from your browser to the LLM provider you configure below.
+          Irreversible dossier generation always requires explicit confirmation.
+        </p>
+        <p id="assistant-status" role="status">Connecting the Open Agentic Web runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI Model Settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Radar PNCP Open Agentic Procurement · Official Public Data: pncp.gov.br (Lei 14.133/2021) · Built on the Open Agentic Web MVP Specification
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pncp_procurement_radar",
+      "front_man": "procurement_concierge",
+      "aliases": [
+        "pncp_procurement_radar",
+        "procurement_concierge"
+      ],
+      "url": "pncp_procurement_radar"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

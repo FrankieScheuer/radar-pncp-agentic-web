@@ -1,0 +1,82 @@
+{
+  "brand": "Radar PNCP Open Agentic Procurement",
+  "networks": [
+    {
+      "name": "pncp_procurement_radar",
+      "front_man": "procurement_concierge",
+      "hocon": "./pncp_radar.network.json",
+      "description": "Search open Brazilian public tenders (PNCP / Lei 14.133/2021), score bid fit, build a shortlist, check qualification compliance, and lock an exportable bid readiness dossier.",
+      "tags": [
+        "agentified-website",
+        "govtech",
+        "public-procurement",
+        "brazil-pncp",
+        "b2b-compliance"
+      ],
+      "sample_queries": [
+        "Which open tenders match software, cloud, or IT services above R$ 100,000?",
+        "Add the highest-value open IT or engineering tender to my bid shortlist.",
+        "What Lei 14.133/2021 qualification documents do we need for the shortlisted tenders?",
+        "Generate a bid readiness dossier for my shortlisted tenders under Acme Tech Ltda."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Operates strictly on verified public procurement data and local page actions with visitor confirmation for irreversible dossier generation."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pncp_procurement_radar",
+    "front_man": "procurement_concierge",
+    "available": false,
+    "reason": "Static Open Agentic Web deployment; companion stdio MCP server is shipped in ../apify-actor/src/mcp-server.mjs."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pncp_procurement_radar",
+        "front_man": "procurement_concierge",
+        "aliases": [
+          "pncp_procurement_radar",
+          "procurement_concierge"
+        ],
+        "url": "pncp_procurement_radar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_radar_state",
+      "filter_tenders",
+      "add_to_shortlist",
+      "update_shortlist",
+      "generate_bid_dossier"
+    ]
+  }
+}
